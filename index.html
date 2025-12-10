@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orivus - Welcome</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+
+  <!-- Landing Page -->
+  <div class="container page active" id="landingPage">
+    <h2>Welcome to Orivus</h2>
+    <p id="userCount">
+      <span class="online-dot"></span>
+      <span id="userNumber">245,364</span> users online
+    </p>
+    <img src="favicon.png" alt="Orivus Logo" class="logo">
+    <button onclick="showLogin()">Login</button>
+    <button onclick="showSignup()">Sign Up</button>
+  </div>
+
+  <!-- Login Page -->
+  <div class="container page hidden" id="loginPage">
+    <h2>Login</h2>
+    <input type="text" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="loginError" style="color:#ff6b6b; font-size:0.9em;"></p>
+  </div>
+
+  <!-- Sign Up Page -->
+  <div class="container page hidden" id="signupPage">
+    <h2>Create Account</h2>
+    <input type="text" id="signupUsername" placeholder="Full Name">
+    <select id="signupCountry">
+      <option value="Uganda">🇺🇬 Uganda</option>
+      <option value="United States">🇺🇸 United States</option>
+      <option value="United Kingdom">🇬🇧 United Kingdom</option>
+      <option value="China">🇨🇳 China</option>
+      <option value="India">🇮🇳 India</option>
+      <option value="Germany">🇩🇪 Germany</option>
+      <option value="France">🇫🇷 France</option>
+      <option value="Japan">🇯🇵 Japan</option>
+      <option value="Canada">🇨🇦 Canada</option>
+      <option value="South Africa">🇿🇦 South Africa</option>
+    </select>
+    <input type="email" id="signupEmail" placeholder="Gmail">
+    <input type="password" id="signupPassword" placeholder="Password">
+    <input type="number" id="signupAge" placeholder="Age">
+    <button onclick="showCardPage()">Sign Up</button>
+  </div>
+
+  <!-- Card Linking Page -->
+  <div class="container page hidden" id="cardPage">
+    <h2>Subscribe to Orivus</h2>
+    <p>Membership: <strong>$1.30/month</strong></p>
+    <div class="logos" id="cardLogo"></div>
+    <input type="text" id="cardNumber" placeholder="Card Number (max 16 digits)">
+    <input type="text" id="expiryDate" placeholder="Expiry Date (MM/YY)">
+    <input type="text" id="cvv" placeholder="CVV" maxlength="3">
+    <input type="text" id="cardName" placeholder="Name on Card">
+    <input type="text" id="billingAddress" placeholder="Billing Address">
+    <button onclick="validateAndSubscribe()">Link Card & Subscribe</button>
+    <p id="cardError" style="color:#ff6b6b; font-size:0.9em;"></p>
+
+    <!-- Spinner -->
+    <div id="spinner" class="spinner hidden">
+      <div class="loader"></div>
+      <p>Creating account…</p>
+    </div>
+  </div>
+
+  <!-- Home Page -->
+  <div class="container page hidden" id="homePage">
+    <h2>Welcome to Orivus Home</h2>
+    <p>You are now subscribed and logged in 🎉</p>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div class="container page hidden" id="adminPage">
+    <h2>Admin Dashboard</h2>
+    <p>Here are all registered user profiles:</p>
+    <div id="userList"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
