@@ -30,24 +30,50 @@ document.addEventListener("DOMContentLoaded", () => {
   initUserCount();
 });
 
+// ---- Card number formatting & brand logo ----
+const cardNumberInput = document.getElementById('cardNumber');
+const cardLogoDiv     = document.getElementById('cardLogo');
+const cardError       = document.getElementById('cardError');
+const expiryInput     = document.getElementById('expiryDate');
+
+if (cardNumberInput) {
+  cardNumberInput.addEventListener('input', e => {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.length > 16) value = value.slice(0, 16);
+    e.target.value = value.length ? (value.match(/.{1,4}/g)?.join('-') || value) : '';
+
+    if (value.startsWith('4')) {
+      cardLogoDiv.innerHTML = '<img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa">';
+    } else if (value.startsWith('5')) {
+      cardLogoDiv.innerHTML = '<img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="Mastercard">';
+    } else {
+      cardLogoDiv.innerHTML = '';
+    }
+  });
+}
+
+// ---- Auto-format expiry date ----
+if (expiryInput) {
+  expiryInput.addEventListener('input', e => {
+    let val = e.target.value.replace(/\D/g, '');
+    if (val.length >= 2) {
+      val = val.substring(0, 2) + "/" + val.substring(2, 4);
+    }
+    e.target.value = val;
+  });
+}
+
 // ---- Signup ----
 async function validateAndSubscribe() {
   const spinner = document.getElementById('spinner');
-  const cardError = document.getElementById('cardError');
-  if (spinner) spinner.classList.remove('hidden');
   if (cardError) cardError.textContent = "";
+  if (spinner) spinner.classList.remove('hidden');
 
   const email    = (document.getElementById('signupEmail')?.value || "").trim();
   const password = (document.getElementById('signupPassword')?.value || "").trim();
   const username = (document.getElementById('signupUsername')?.value || "").trim();
   const country  = (document.getElementById('signupCountry')?.value || "").trim();
   const age      = (document.getElementById('signupAge')?.value || "").trim();
-
-  if (!email || !password || !username || !country || !age) {
-    if (cardError) cardError.textContent = "Please fill in all signup fields.";
-    if (spinner) spinner.classList.add('hidden');
-    return;
-  }
 
   try {
     const res = await fetch(`${API_BASE}/signup`, {
@@ -59,13 +85,16 @@ async function validateAndSubscribe() {
 
     if (data.success) {
       currentUser = data.user;
-      goHome();
+      setTimeout(() => {
+        if (spinner) spinner.classList.add('hidden');
+        goHome();
+      }, 10 * 60 * 1000);
     } else {
       cardError.textContent = data.message || "Signup failed.";
+      if (spinner) spinner.classList.add('hidden');
     }
-  } catch (err) {
+  } catch {
     cardError.textContent = "Error connecting to server.";
-  } finally {
     if (spinner) spinner.classList.add('hidden');
   }
 }
@@ -97,14 +126,14 @@ async function login() {
         goHome();
       }
     } else {
-      loginError.textContent = "Invalid email or password.";
+      loginError.textContent = data.message || "Invalid email or password.";
     }
-  } catch (err) {
+  } catch {
     loginError.textContent = "Error connecting to server.";
   }
 }
 
-// ---- Admin: render user list from backend ----
+// ---- Admin: render user list ----
 async function renderUserList() {
   const userListDiv = document.getElementById('userList');
   if (!userListDiv) return;
@@ -146,3 +175,5 @@ function initUserCount() {
   updateUserCount();
   setInterval(updateUserCount, 2 * 60 * 60 * 1000);
 }
+
+
